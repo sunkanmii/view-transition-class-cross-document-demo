@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Page B</title>
+
+<style>
+@view-transition {
+  navigation: auto;
+}
+
+/* SAME name, DIFFERENT class */
+.box {
+  view-transition-name: hero;
+  view-transition-class: fade slide;
+  width: 200px;
+  height: 200px;
+  background: tomato;
+}
+
+/* OLD-state selector that WOULD have matched Page A */
+::view-transition-old(.fade) {
+  animation: fade-out 1s linear;
+}
+
+/* NEW-state selector that ACTUALLY applies */
+::view-transition-new(.slide) {
+  animation: slide-in 1s linear;
+}
+
+@keyframes fade-out {
+  to { opacity: 0.5; 
+    transform: translateY(40%);
+  }
+}
+
+@keyframes slide-in {
+  from { transform: translateX(100%); }
+  to   { transform: translateX(0); }
+}
+
+body {
+  display: grid;
+  place-content: center;
+  height: 100vh;
+}
+</style>
+</head>
+
+<body>
+  <a href="./index.html">
+    <div class="box"></div>
+  </a>
+</body>
+</html>
